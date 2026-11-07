@@ -172,9 +172,8 @@ return function()
 		vim.notify("Markdown live preview " .. (vim.g.markdown_live_off and "off" or "on"))
 	end, { silent = true, desc = "Markdown: toggle live image preview" })
 
-	-- Wide tables break under soft wrap (known render-markdown/neovim limit:
-	-- wrap points are computed before conceal). Flip wrap when reading them.
-	kb.map("n", "<C-R>w", function()
-		vim.wo.wrap = not vim.wo.wrap
-	end, { silent = true, desc = "Markdown: toggle line wrap" })
+	-- Line wrap is toggled with <leader>tw (configs/keymaps/editor.lua), for
+	-- every filetype. Wide tables break under soft wrap (known render-markdown/
+	-- neovim limit: wrap points are computed before conceal), so flip it off
+	-- when reading them.
 end

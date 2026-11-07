@@ -9,6 +9,13 @@ kb.map(
 	{ silent = true, expr = true, desc = "Editor: toggle search highlight" }
 )
 
+-- <leader>tw toggles soft wrap and remembers it for the filetype across
+-- sessions (utils/wrap.lua). Untoggled filetypes keep the defaults: nowrap
+-- (core/options.lua), wrap for markdown (after/ftplugin/markdown.lua).
+local wrap = require("utils.wrap")
+wrap.setup()
+kb.map("n", "<leader>tw", wrap.toggle, { silent = true, desc = "Editor: toggle line wrap" })
+
 -- <C-S> saves, then runs the project command if run-on-save is on
 -- (utils/runner.lua, <leader>rss), then macro @s. In insert mode it
 -- round-trips out and back so the cursor position and insert state are kept.

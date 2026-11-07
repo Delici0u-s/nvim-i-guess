@@ -57,6 +57,7 @@ Leader is **Space**. How things are built: `impl_overview.md`. Requirements: `RE
 | `<C-a>{reg}` | run macro from register |
 | `<A-v>` | Visual block immediately (bare `<C-v>` waits, it's a prefix) |
 | `<C-l>` | toggle search highlight |
+| `<leader>tw` | toggle line wrap; remembered per filetype across sessions |
 | completion | `<C-J>`/`<C-K>` move, `<CR>` confirm; LSP, snippets, buffer, path |
 | snippets | `<Tab>`/`<S-Tab>` jump while a snippet is active (`headerguard` in C/C++) |
 | autopairs | brackets and quotes close themselves |
@@ -146,7 +147,6 @@ Soft wrap on.
 |---|---|
 | `<C-R>m` | toggle rendering |
 | `<C-R>l` | toggle live image preview while editing |
-| `<C-R>w` | toggle wrap (for wide tables) |
 
 Test page: `test/markdown/markdown_view_test.md`.
 

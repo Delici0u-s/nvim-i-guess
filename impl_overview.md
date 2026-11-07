@@ -116,6 +116,7 @@ lua/
 └── utils/
     ├── keybinds.lua             map() wrapper used by most keymap files
     ├── terminal.lua             toggleable split terminal state machine
+    ├── wrap.lua                 <leader>tw wrap toggle, remembered per filetype (stdpath("state")/wrap.json)
     ├── jump.lua                 <A-e>: editor <-> last terminal
     ├── runner.lua               <leader>r: per-project run command (shell, split, external)
     ├── shell.lua                the user's shell: argv, quoting, its own completion, external terminal
@@ -556,7 +557,7 @@ via the kitty graphics protocol (Ghostty).
   swallow everything after it.
 - Markdown buffers soft-wrap.
 
-**Gotchas:** wide tables break under soft wrap (a render-markdown/Neovim limitation). Use `<C-R>w`.
+**Gotchas:** wide tables break under soft wrap (a render-markdown/Neovim limitation). Toggle wrap off with `<leader>tw`.
 
 ---
 
