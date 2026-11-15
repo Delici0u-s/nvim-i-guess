@@ -512,6 +512,16 @@ Math inside a list:
 - Euler: $e^{i\pi} + 1 = 0$
 - Gaussian: $\frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$
 
+Math in running text stays one row high (tall formulas shrink; the live
+preview with the cursor inside shows them full size): a period $T$, a full
+turn $360^\circ$ (or $2\pi$), and the fraction $\frac{\Delta t}{T}$ mid-sentence.
+
+| Time            | Angle        |
+| --------------- | ------------ |
+| $T$ (one period) | $360^\circ$ |
+| $\Delta t$      | $\varphi$    |
+| $\frac{\Delta t}{T}$ | $\frac{\varphi}{360^\circ}$ |
+
 ## Mermaid (snacks.image, needs `mmdc` from @mermaid-js/mermaid-cli)
 
 ```mermaid
@@ -521,6 +531,23 @@ graph LR
   A --> D{snacks.image}
   D --> E[Images]
   D --> F[Math]
+```
+
+A tall diagram: fits the window instead of an 80×20 box. `<C-R>z` on it
+opens it in its own tab (`q` closes).
+
+```mermaid
+flowchart TB
+  subgraph Blender["Blender process (needs bpy)"]
+    R1[Load scene] --> R2[Set frame range] --> R3[Render passes to EXR]
+  end
+  subgraph Workers["Plain-Python worker pool"]
+    W1[Read EXR + npz + json] --> W2[Denoise] --> W3[Composite]
+    W3 --> W4[Colour grade] --> W5[Encode frames] --> W6[Write contact sheet]
+    W6 --> W7[Validate outputs] --> W8[Upload results]
+  end
+  R3 -- "contract: EXR + npz + json" --> W1
+  W8 --> Done[(Output folder)]
 ```
 
 ---

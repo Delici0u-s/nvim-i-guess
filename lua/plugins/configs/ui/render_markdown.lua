@@ -172,6 +172,9 @@ return function()
 		vim.notify("Markdown live preview " .. (vim.g.markdown_live_off and "off" or "on"))
 	end, { silent = true, desc = "Markdown: toggle live image preview" })
 
+	-- Zoom: the image/math/diagram under the cursor, window-sized in a new tab.
+	kb.map("n", "<C-R>z", images.zoom, { silent = true, desc = "Markdown: zoom image under cursor" })
+
 	-- Line wrap is toggled with <leader>tw (configs/keymaps/editor.lua), for
 	-- every filetype. Wide tables break under soft wrap (known render-markdown/
 	-- neovim limit: wrap points are computed before conceal), so flip it off

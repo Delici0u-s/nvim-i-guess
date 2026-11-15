@@ -49,6 +49,8 @@ return function()
 			enabled = true,
 			doc = {
 				inline = true,
+				-- Caps for images (photos, screenshots). Math and diagrams
+				-- ignore them and fit the window instead (snacks_image.lua).
 				max_width = 80,
 				max_height = 20,
 				-- Hide the source (![alt](src), $math$, ```mermaid blocks) once
@@ -57,6 +59,9 @@ return function()
 					return type == "math" or type == "image" or type == "chart"
 				end,
 			},
+			-- Render math at the text's size, not snacks' default \Large, so
+			-- $x$ in a sentence needs no shrinking to fit its line.
+			math = { latex = { font_size = "normalsize" } },
 			convert = {
 				-- Surface converter failures (missing mmdc/tectonic, bad LaTeX)
 				-- instead of silently drawing nothing.
