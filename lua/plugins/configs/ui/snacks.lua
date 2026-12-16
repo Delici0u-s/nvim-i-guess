@@ -54,7 +54,7 @@ return function()
 				max_width = 80,
 				max_height = 20,
 				-- Hide the source (![alt](src), $math$, ```mermaid blocks) once
-				-- the image is drawn; it reappears while the cursor is inside it.
+				-- the image is drawn; it reappears while typing inside it (insert mode).
 				conceal = function(_, type)
 					return type == "math" or type == "image" or type == "chart"
 				end,

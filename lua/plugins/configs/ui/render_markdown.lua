@@ -149,14 +149,23 @@ return function()
 	-- * mermaid/math blocks left raw: render-markdown's default code border
 	--   ("hide") conceal_lines the closing fence, and snacks hangs the
 	--   rendered diagram off that exact line, so it vanished with it.
+	-- * on.render: each render resets 'concealcursor', which would show an
+	--   image's source next to it on the cursor line, and may move text that
+	--   inline formulas were padded against; snacks_image fixes up both.
+	-- Image hooks live in snacks_image.lua (snacks has no public API for them).
+	local images = require("plugins.configs.ui.snacks_image")
 	rm.setup(vim.tbl_deep_extend("force", variants[variant], {
 		latex = { enabled = false },
 		code = { disable = { "mermaid", "math" } },
+		on = {
+			render = function(ctx)
+				images.sync_conceal(ctx.win)
+				images.refit(ctx.win)
+			end,
+		},
 	}))
 
 	-- ── Toggles ──────────────────────────────────────────────────────────────
-	-- Image hooks live in snacks_image.lua (snacks has no public API for them).
-	local images = require("plugins.configs.ui.snacks_image")
 
 	kb.map("n", "<C-R>m", function()
 		rm.toggle()
@@ -164,8 +173,8 @@ return function()
 		images.refresh()
 	end, { silent = true, desc = "Markdown: toggle rendering (render-markdown + images)" })
 
-	-- Live preview: while the cursor is inside an image/math/mermaid source,
-	-- show the rendered result below it instead of hiding it. On by default.
+	-- Live preview: while typing inside an image/math/mermaid source (insert
+	-- mode), show the rendered result below it instead of hiding it. On by default.
 	kb.map("n", "<C-R>l", function()
 		vim.g.markdown_live_off = not vim.g.markdown_live_off
 		images.refresh()
@@ -174,6 +183,25 @@ return function()
 
 	-- Zoom: the image/math/diagram under the cursor, window-sized in a new tab.
 	kb.map("n", "<C-R>z", images.zoom, { silent = true, desc = "Markdown: zoom image under cursor" })
+
+	-- Reading view (markdown_view.lua): in Normal mode, show a copy where inline
+	-- math takes its rendered width, so wrapping is right (Neovim < 0.13).
+	local view = require("plugins.configs.ui.markdown_view")
+	view.setup()
+	kb.map("n", "<C-R>v", function()
+		vim.g.markdown_view_off = not vim.g.markdown_view_off
+		if vim.g.markdown_view_off then
+			view.leave_all()
+		end
+		vim.notify("Markdown reading view " .. (vim.g.markdown_view_off and "off" or "on"))
+	end, { silent = true, desc = "Markdown: toggle reading view (correct wrap around math)" })
+
+	-- Hover: resting the cursor on an inline formula shows it enlarged below.
+	kb.map("n", "<C-R>h", function()
+		vim.g.markdown_math_hover_off = not vim.g.markdown_math_hover_off
+		images.hover()
+		vim.notify("Markdown formula hover " .. (vim.g.markdown_math_hover_off and "off" or "on"))
+	end, { silent = true, desc = "Markdown: toggle enlarged formula on hover" })
 
 	-- Line wrap is toggled with <leader>tw (configs/keymaps/editor.lua), for
 	-- every filetype. Wide tables break under soft wrap (known render-markdown/

@@ -16,6 +16,15 @@ return {
 				desc = "Trouble: buffer diagnostics",
 			},
 			{
+				"<leader>tth",
+				function()
+					local enable = not vim.diagnostic.is_enabled()
+					vim.diagnostic.enable(enable)
+					vim.notify("Diagnostics " .. (enable and "shown" or "hidden"))
+				end,
+				desc = "Trouble: hide / show errors & warnings",
+			},
+			{
 				"<leader>tts",
 				"<cmd>Trouble symbols toggle focus=false<cr>",
 				desc = "Trouble: symbols",
